@@ -1,0 +1,20 @@
+<launch>
+    <set_parameter name="use_sim_time" value="true" />
+
+    <include file="$(find-pkg-share nav2_bringup)/launch/slam_launch.py">
+    </include>
+
+    <include file="$(find-pkg-share ecte477)/launch/navigation_launch.py">
+        <arg name="params_file" value="$(find-pkg-share ecte477)/params/nav2_params.yaml"/>
+    </include>
+
+    <node name="explore_tb3" pkg="ecte477_starter_python" exec="maze_explorer3" output="screen"/>
+
+    <executable cmd="bash -c 'sleep 15; ros2 topic pub --once /start_explore std_msgs/msg/String &quot;{data: start}&quot;'" output="screen"/>
+
+    <node name="param_reader" pkg="demonstration2" exec="my_node" output="screen">
+        <param from="$(find-pkg-share demonstration2)/param/beacons_6.yaml"/>
+    </node>
+
+    <node name="rviz2" pkg="rviz2" exec="rviz2" args="-d $(find-pkg-share demonstration2)/rviz/my_layout.rviz"/>
+</launch>
